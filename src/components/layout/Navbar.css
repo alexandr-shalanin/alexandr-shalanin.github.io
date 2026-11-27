@@ -1,0 +1,48 @@
+.portfolio-navbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 40;
+  height: 72px;
+  background: rgba(250, 249, 246, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.portfolio-navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding-inline: clamp(20px, 3vw, 36px);
+}
+
+.portfolio-navbar__brand-anchor {
+  width: calc(
+    var(--brand-mark-right, 192px) - clamp(20px, 3vw, 36px)
+  );
+  height: 28px;
+  flex: none;
+}
+
+.portfolio-navbar__right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 28px;
+  flex: 1;
+}
+
+.portfolio-navbar__intro-anchor {
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .portfolio-navbar {
+    height: 72px;
+  }
+}

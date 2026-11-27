@@ -1,0 +1,84 @@
+.portfolio-shell {
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: clip;
+  color: #161616;
+}
+
+.portfolio-shell__content {
+  position: relative;
+  transform-origin: 50% 50%;
+  /* GSAP owns transform/opacity during the intro. Do not add a CSS transition
+     here: it would fight the timeline and snap the shell at onComplete. */
+}
+
+/* --------------------------------------------------------------------------
+   Cutting-mat backdrop
+   -------------------------------------------------------------------------- */
+
+.portfolio-backdrop {
+  min-height: 100dvh;
+  background-color: #8f9296;
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.28) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.28) 1px,
+      transparent 1px
+    );
+  background-size: 36px 36px;
+}
+
+/* --------------------------------------------------------------------------
+   Lined paper sheet
+   -------------------------------------------------------------------------- */
+
+.portfolio-sheet {
+  position: relative;
+  width: min(1160px, calc(100vw - 64px));
+  min-height: 100dvh;
+  margin: 0 auto;
+  overflow: clip;
+  background-color: #faf9f6;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    rgba(20, 20, 20, 0.055) 31px,
+    rgba(20, 20, 20, 0.055) 32px
+  );
+  border-right: 1px solid rgba(20, 20, 20, 0.08);
+  border-left: 1px solid rgba(20, 20, 20, 0.08);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   Tablet
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .portfolio-sheet {
+    width: calc(100vw - 32px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .portfolio-backdrop {
+    background-color: #faf9f6;
+    background-image: none;
+  }
+
+  .portfolio-sheet {
+    width: 100%;
+    border: 0;
+    box-shadow: none;
+  }
+}

@@ -1,0 +1,407 @@
+/* --------------------------------------------------------------------------
+   Footer — closing note on the lined sheet
+   -------------------------------------------------------------------------- */
+
+.portfolio-footer {
+  --footer-pad-x: clamp(20px, 4vw, 48px);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 4vh, 48px) var(--footer-pad-x)
+    clamp(28px, 4vh, 40px);
+  color: #161619;
+  scroll-margin-top: 84px;
+}
+
+/* --------------------------------------------------------------------------
+   Divider
+   -------------------------------------------------------------------------- */
+
+.footer-divider {
+  display: block;
+  width: calc(100% + (var(--footer-pad-x) * 2));
+  height: clamp(16px, 2.4vh, 24px);
+  flex: none;
+  margin: 0 calc(-1 * var(--footer-pad-x));
+  color: rgba(20, 20, 20, 0.2);
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Main CTA
+   -------------------------------------------------------------------------- */
+
+.footer-cta {
+  padding: clamp(48px, 7vh, 80px) 0 clamp(44px, 6.5vh, 72px);
+  text-align: center;
+}
+
+.footer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 14px;
+  border: 1px solid rgba(38, 184, 119, 0.28);
+  border-radius: 999px;
+  background: rgba(38, 184, 119, 0.12);
+  color: #124d33;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.footer-status__dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: #26b877;
+}
+
+.footer-status__dot::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: #26b877;
+  opacity: 0.3;
+  animation: footer-status-pulse 1.9s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes footer-status-pulse {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.4;
+  }
+
+  70%,
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.footer-title {
+  max-width: 680px;
+  margin: 22px auto 0;
+  color: #161619;
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 4.2vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.footer-title__line {
+  display: block;
+}
+
+.footer-highlight {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: linear-gradient(
+    104deg,
+    transparent 0.9%,
+    rgba(245, 201, 71, 0.4) 2.4%,
+    rgba(245, 201, 71, 0.4) 95%,
+    transparent 98%
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.footer-subtitle {
+  max-width: 48ch;
+  margin: 14px auto 0;
+  color: rgba(22, 22, 25, 0.65);
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 1.15vw, 16px);
+  font-weight: 400;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.footer-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(28px, 4vh, 38px);
+}
+
+/* --------------------------------------------------------------------------
+   Email + copy
+   -------------------------------------------------------------------------- */
+
+.footer-email-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 4px;
+  border-radius: 10px;
+  background: #161619;
+  box-shadow: 0 8px 20px rgba(14, 14, 14, 0.12);
+}
+
+.footer-email-link {
+  display: inline-block;
+  padding: 9px 14px;
+  border-radius: 6px;
+  color: #faf9f6;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.footer-copy {
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #faf9f6;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.footer-copy.is-copied {
+  background: #26b877;
+  color: #ffffff;
+}
+
+.footer-email-link:focus-visible,
+.footer-copy:focus-visible {
+  outline: 2px solid #faf9f6;
+  outline-offset: -4px;
+}
+
+/* --------------------------------------------------------------------------
+   GitHub
+   -------------------------------------------------------------------------- */
+
+.footer-github-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  padding: 13px 20px;
+  border: 1.5px solid #161619;
+  border-radius: 10px;
+  background: #faf9f6;
+  color: #161619;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.footer-github__icon {
+  display: block;
+  flex: none;
+}
+
+.footer-github__arrow {
+  display: inline-block;
+  transition: transform 200ms ease;
+}
+
+.footer-github-btn:focus-visible {
+  outline: 2px solid #161619;
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Bottom bar
+   -------------------------------------------------------------------------- */
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(20, 20, 20, 0.1);
+}
+
+.footer-bottom__copyright {
+  margin: 0;
+  color: rgba(22, 22, 25, 0.55);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+}
+
+.footer-bottom__note {
+  margin: 0;
+  color: rgba(22, 22, 25, 0.5);
+  font-family: var(--font-script);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.footer-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #161619;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 180ms ease;
+}
+
+.footer-top-btn:focus-visible {
+  outline: 2px solid #161619;
+  outline-offset: 3px;
+}
+
+.footer-top-btn__arrow {
+  display: inline-block;
+  transition: transform 180ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   Hover-capable devices
+   -------------------------------------------------------------------------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-copy:hover:not(.is-copied) {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .footer-github-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(14, 14, 14, 0.08);
+  }
+
+  .footer-github-btn:hover .footer-github__arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .footer-top-btn:hover {
+    opacity: 1;
+  }
+
+  .footer-top-btn:hover .footer-top-btn__arrow {
+    transform: translateY(-2px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .footer-contacts {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-email-pill,
+  .footer-github-btn {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 399px) {
+  .footer-email-link {
+    padding: 9px 10px;
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 359px) {
+  .footer-email-pill {
+    gap: 3px;
+    padding: 3px;
+  }
+
+  .footer-email-link {
+    padding: 8px 7px;
+    font-size: 10.5px;
+  }
+
+  .footer-copy {
+    padding: 8px 7px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 639px) {
+  .footer-bottom {
+    flex-direction: column-reverse;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .footer-bottom__note {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-status__dot::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .footer-copy,
+  .footer-github-btn,
+  .footer-github__arrow,
+  .footer-top-btn,
+  .footer-top-btn__arrow {
+    transition: none;
+  }
+
+  .footer-github-btn:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .footer-github-btn:hover .footer-github__arrow,
+  .footer-top-btn:hover .footer-top-btn__arrow {
+    transform: none;
+  }
+}

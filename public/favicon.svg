@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" role="img" aria-label="Alexandr Shalanin">
+  <style>
+    .logo-body {
+      fill: #0e0e0e;
+    }
+
+    .logo-cutout {
+      fill: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .logo-body {
+        fill: #f8f8f6;
+      }
+
+      .logo-cutout {
+        fill: #0e0e0e;
+      }
+    }
+  </style>
+  <path
+    class="logo-body"
+    d="M14 1.8c.38 0 .75.1 1.08.29l9.34 5.4A2.4 2.4 0 0 1 26 10.18v7.64a2.4 2.4 0 0 1-1.58 2.69l-9.34 5.4a2.16 2.16 0 0 1-2.16 0l-9.34-5.4A2.4 2.4 0 0 1 2 17.82v-7.64a2.4 2.4 0 0 1 1.58-2.69l9.34-5.4c.33-.19.7-.29 1.08-.29Z"
+  />
+  <path class="logo-cutout" d="M16.2 14.1 23.2 10.1v4.5l-7 4v-4.5Z" />
+</svg>

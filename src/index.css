@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f8f8f6;
+  --ink: #0e0e0e;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Anton", "Arial Narrow", Impact, sans-serif;
+  --font-pixel: "Pixelify Sans", "Inter", ui-sans-serif, sans-serif;
+  --font-script: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --portfolio-mat: #8f9296;
+  --portfolio-paper: #faf9f6;
+  --portfolio-ink: #161616;
+  --brand-mark-right: calc(clamp(20px, 3vw, 36px) + 38px + 7.25rem);
+
+  color: var(--ink);
+  background: var(--portfolio-mat);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+html {
+  background: var(--portfolio-mat);
+  /* Reserve the scrollbar track before the intro unlocks scrolling, so the
+     page does not shift sideways when html overflow returns to auto. */
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+  overflow-x: hidden;
+  background: var(--portfolio-mat);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(245, 201, 71, 0.45);
+  color: #161619;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:not([tabindex='-1']):focus-visible {
+  outline: 2px solid #3b66f5;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

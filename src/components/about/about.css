@@ -1,0 +1,508 @@
+/* --------------------------------------------------------------------------
+   About — a continuation of the lined portfolio sheet
+   -------------------------------------------------------------------------- */
+
+.about-section {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 4vh, 44px) clamp(20px, 4vw, 48px)
+    clamp(72px, 10vh, 120px);
+  scroll-margin-top: 72px;
+}
+
+.about-eyebrow {
+  position: absolute;
+  top: clamp(18px, 2.6vh, 30px);
+  left: 8%;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  color: #262626;
+  font-family: var(--font-script);
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  transform: rotate(-3deg);
+  transform-origin: left bottom;
+  pointer-events: none;
+}
+
+.about-eyebrow__text {
+  white-space: nowrap;
+}
+
+.about-eyebrow__arrow {
+  display: block;
+  width: clamp(38px, 4.5vw, 56px);
+  height: auto;
+  flex: none;
+  margin-top: -2px;
+  overflow: visible;
+}
+
+.about-content {
+  position: relative;
+  z-index: 2;
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   Header: stamp frame + visiting card line
+   -------------------------------------------------------------------------- */
+
+.about-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.about-plate {
+  display: inline-block;
+  margin: 0;
+  padding: 6px 22px;
+  border: 1.5px solid #1c1c1c;
+  border-radius: 3px;
+  background: #faf9f6;
+  color: #171717;
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.about-meta {
+  margin: 14px 0 0;
+  color: rgba(38, 38, 38, 0.65);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Handwritten paragraph
+   -------------------------------------------------------------------------- */
+
+.about-copy {
+  max-width: 610px;
+  margin: clamp(20px, 3vh, 30px) auto 0;
+  color: #1a1a1a;
+  font-family: var(--font-script);
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  font-weight: 500;
+  line-height: 1.38;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.about-copy__accent {
+  display: inline-block;
+  width: 0.78em;
+  height: 0.78em;
+  margin-left: 0.16em;
+  overflow: visible;
+  vertical-align: -0.1em;
+}
+
+.about-highlight {
+  padding: 0 4px;
+  border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.about-highlight--yellow {
+  background: linear-gradient(
+    104deg,
+    transparent 0.9%,
+    rgba(245, 201, 71, 0.42) 2.4%,
+    rgba(245, 201, 71, 0.35) 95%,
+    transparent 98%
+  );
+}
+
+.about-highlight--mint {
+  background: linear-gradient(
+    104deg,
+    transparent 0.9%,
+    rgba(38, 184, 119, 0.24) 2.4%,
+    rgba(38, 184, 119, 0.24) 95%,
+    transparent 98%
+  );
+}
+
+.about-copy__accent--spark {
+  color: #1a1a1a;
+}
+
+.about-copy__accent--heart {
+  color: #f25587;
+}
+
+/* --------------------------------------------------------------------------
+   Coloured postage labels
+   -------------------------------------------------------------------------- */
+
+.about-tags {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  width: 100%;
+  max-width: 520px;
+  margin: clamp(32px, 5vh, 48px) auto 0;
+}
+
+.about-tag-pair {
+  --tag-tilt: 0deg;
+
+  display: flex;
+  align-items: stretch;
+  filter: drop-shadow(0 4px 10px rgba(14, 14, 14, 0.08));
+  transform: rotate(var(--tag-tilt));
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 280ms ease;
+  will-change: transform;
+}
+
+.about-tag-pair:nth-child(1) {
+  --tag-tilt: -1deg;
+}
+
+.about-tag-pair:nth-child(2) {
+  --tag-tilt: 0.8deg;
+}
+
+.about-tag-pair:nth-child(3) {
+  --tag-tilt: 0.6deg;
+}
+
+.about-tag-pair:nth-child(4) {
+  --tag-tilt: -1.1deg;
+}
+
+/* GSAP animates this inner row, so the pair keeps a clean CSS transform
+   for the hover tilt. */
+.about-tag-pair__anim {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.about-tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.about-tag--label {
+  flex: 1;
+  height: 44px;
+  padding: 0 18px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.about-tag--icon {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.about-tag__icon-svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+}
+
+/* Serrated postage-stamp edges, exactly as specified. */
+.stamp-shape {
+  -webkit-mask-image:
+    radial-gradient(circle at 0 50%, transparent 3.5px, #000 4px),
+    radial-gradient(circle at 100% 50%, transparent 3.5px, #000 4px);
+  -webkit-mask-size: 52% 11.5px;
+  -webkit-mask-position: left center, right center;
+  -webkit-mask-repeat: repeat-y;
+  mask-image:
+    radial-gradient(circle at 0 50%, transparent 3.5px, #000 4px),
+    radial-gradient(circle at 100% 50%, transparent 3.5px, #000 4px);
+  mask-size: 52% 11.5px;
+  mask-position: left center, right center;
+  mask-repeat: repeat-y;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-tag-pair:hover {
+    filter: drop-shadow(0 8px 16px rgba(14, 14, 14, 0.12));
+    transform: translateY(-3px) rotate(var(--tag-tilt));
+  }
+
+  .about-tag-pair:hover .about-tag--icon {
+    transform: rotate(6deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Flanking stickers
+   -------------------------------------------------------------------------- */
+
+.about-stickers {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  order: 2;
+  pointer-events: none;
+}
+
+.about-sticker {
+  position: absolute;
+  top: var(--about-sticker-top, auto);
+  right: var(--about-sticker-right, auto);
+  bottom: var(--about-sticker-bottom, auto);
+  left: var(--about-sticker-left, auto);
+  width: var(--about-sticker-width, 120px);
+  pointer-events: auto;
+}
+
+.about-sticker--left {
+  --about-sticker-top: 42%;
+  --about-sticker-left: 5.5%;
+}
+
+.about-sticker--right {
+  --about-sticker-top: 26%;
+  --about-sticker-right: 5.5%;
+}
+
+/* At the narrow end of desktop the paragraph's 610px column reaches almost to
+   the sheet edges; tuck the enlarged stickers out slightly until there is room
+   for the full 5.5% inset. */
+@media (min-width: 1024px) and (max-width: 1119px) {
+  .about-sticker--left {
+    --about-sticker-left: 3.5%;
+  }
+
+  .about-sticker--right {
+    --about-sticker-right: 4.5%;
+  }
+}
+
+.about-sticker__float {
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.about-sticker__inner {
+  position: relative;
+  transform: rotate(var(--about-sticker-rotate, 0deg));
+  transform-origin: 50% 50%;
+  transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+}
+
+.about-sticker__inner:hover {
+  transform: translateY(-6px) scale(1.09)
+    rotate(var(--about-sticker-hover-rotate, 0deg));
+}
+
+.about-sticker__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 16px rgba(14, 14, 14, 0.14));
+  opacity: 0;
+  transition:
+    opacity 220ms ease,
+    filter 260ms ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.about-sticker__image.is-loaded {
+  opacity: 1;
+}
+
+.about-sticker__image.is-error {
+  opacity: 0;
+}
+
+.about-sticker__inner:hover .about-sticker__image {
+  filter: drop-shadow(0 16px 24px rgba(14, 14, 14, 0.2));
+}
+
+/* A strip of masking tape across the top edge of the Chrome sticker. */
+.about-sticker--right .about-sticker__inner::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  z-index: 2;
+  width: 54px;
+  height: 18px;
+  border-radius: 1px;
+  background: rgba(235, 224, 198, 0.72);
+  box-shadow: 0 1px 2px rgba(20, 20, 20, 0.06);
+  transform: translateX(-50%) rotate(-12deg);
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Tablet — widen the side gutters so the shrunken stickers stay clear
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .about-section {
+    padding-right: clamp(90px, 14vw, 132px);
+    padding-left: clamp(90px, 14vw, 132px);
+  }
+
+  .about-eyebrow {
+    left: 4%;
+  }
+
+  /* The sticker width is set inline from aboutConfig, so override the width
+     property itself rather than the custom property. */
+  .about-sticker--left {
+    --about-sticker-top: 40%;
+    --about-sticker-left: 2%;
+
+    width: clamp(84px, 10vw, 96px);
+  }
+
+  .about-sticker--right {
+    --about-sticker-top: 24%;
+    --about-sticker-right: 2%;
+
+    width: clamp(84px, 10vw, 96px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile — single-column tags and an in-flow sticker row
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .about-section {
+    padding: clamp(24px, 4vh, 44px) 20px 72px;
+  }
+
+  .about-eyebrow {
+    position: static;
+    order: 0;
+    align-self: flex-start;
+    margin: 0 0 24px;
+    font-size: 1.15rem;
+  }
+
+  .about-copy {
+    max-width: 100%;
+  }
+
+  .about-tags {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    max-width: 340px;
+  }
+
+  .about-stickers {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(24px, 8vw, 40px);
+    margin-top: 30px;
+    order: 2;
+  }
+
+  .about-sticker {
+    position: static;
+    width: auto;
+  }
+
+  .about-sticker--left {
+    width: 84px;
+  }
+
+  .about-sticker--right {
+    width: 78px;
+  }
+
+  .about-sticker__image {
+    filter: drop-shadow(0 6px 12px rgba(14, 14, 14, 0.12));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Touch: no sticky hover transforms
+   -------------------------------------------------------------------------- */
+
+@media (hover: none) {
+  .about-tag-pair:hover {
+    filter: drop-shadow(0 4px 10px rgba(14, 14, 14, 0.08));
+    transform: rotate(var(--tag-tilt));
+  }
+
+  .about-tag-pair:hover .about-tag--icon {
+    transform: none;
+  }
+
+  .about-sticker__inner:hover {
+    transform: rotate(var(--about-sticker-rotate, 0deg));
+  }
+
+  .about-sticker__inner:hover .about-sticker__image {
+    filter: drop-shadow(0 8px 16px rgba(14, 14, 14, 0.14));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-tag-pair,
+  .about-tag--icon,
+  .about-sticker__inner,
+  .about-sticker__image {
+    transition: none;
+  }
+
+  .about-tag-pair:hover {
+    transform: rotate(var(--tag-tilt));
+  }
+
+  .about-tag-pair:hover .about-tag--icon {
+    transform: none;
+  }
+
+  .about-sticker__inner:hover {
+    transform: rotate(var(--about-sticker-rotate, 0deg));
+  }
+}
