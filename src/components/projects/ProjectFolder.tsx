@@ -16,6 +16,10 @@ function getProjectDomain(url: string): string {
   }
 }
 
+function isZeroOffset(offset: string): boolean {
+  return /^0(?:[a-z%]+)?$/i.test(offset.trim())
+}
+
 function PreviewFallback({ project }: { project: Project }) {
   return (
     <span
@@ -55,7 +59,16 @@ export const ProjectFolder = forwardRef<HTMLElement, ProjectFolderProps>(
       ...(project.heading.lineHeight
         ? { lineHeight: project.heading.lineHeight }
         : {}),
+      ...(project.heading.textTransform
+        ? { textTransform: project.heading.textTransform }
+        : {}),
     }
+
+    // A tab sitting at the very left edge leaves the body's top-left corner
+    // square; every inset tab needs that corner rounded instead.
+    const hasTabOffset =
+      !isZeroOffset(project.tabOffsetDesktop) ||
+      !isZeroOffset(project.tabOffsetMobile)
 
     const themeStyle = {
       '--folder-bg': project.theme.bg,
@@ -90,12 +103,7 @@ export const ProjectFolder = forwardRef<HTMLElement, ProjectFolderProps>(
         style={themeStyle}
         data-project-id={project.id}
         data-active={isActive ? 'true' : 'false'}
-        data-offset-tab={
-          project.tabOffsetDesktop !== '0px' ||
-          project.tabOffsetMobile !== '0px'
-            ? 'true'
-            : 'false'
-        }
+        data-offset-tab={hasTabOffset ? 'true' : 'false'}
         onClick={handleFolderClick}
       >
         <div className="project-folder__inner">

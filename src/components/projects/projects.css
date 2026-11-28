@@ -86,7 +86,7 @@
 }
 
 .project-folder.is-active {
-  z-index: 20;
+  z-index: 30;
   cursor: default;
   filter: drop-shadow(0 -12px 26px rgba(14, 14, 14, 0.16));
   transform: translate3d(0, 0, 0) scale(1);
@@ -472,14 +472,16 @@
   }
 
   .folder-tab {
-    min-width: 142px;
-    height: 34px;
+    width: 33%;
+    min-width: 0;
+    height: 32px;
     margin-left: var(--tab-offset-mobile, 0px);
-    padding: 0 26px 0 14px;
-    border-top-left-radius: 5px;
-    font-size: 10px;
+    padding: 0 18px 0 10px;
+    border-top-left-radius: 4px;
+    font-size: 9.5px;
     letter-spacing: 0.06em;
-    clip-path: polygon(0 0, calc(100% - 17px) 0, 100% 100%, 0 100%);
+    white-space: nowrap;
+    clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 100%, 0 100%);
   }
 
   .folder-tab__label--full {
@@ -544,18 +546,14 @@
   }
 }
 
-/* Very narrow phones: pull the second tab in a touch further so both stay
-   inside a 320px viewport without introducing horizontal scroll. */
+/* Very narrow phones: trim the label padding a touch so all three tabs
+   still fit on one line inside a 320px viewport. */
 @media (max-width: 359px) {
   .folder-tab {
-    min-width: 130px;
-    padding-right: 22px;
-    padding-left: 12px;
-    font-size: 9.5px;
-  }
-
-  .project-folder[data-offset-tab='true'] .folder-tab {
-    margin-left: calc(100% - 136px);
+    padding-right: 14px;
+    padding-left: 8px;
+    font-size: 9px;
+    letter-spacing: 0.04em;
   }
 }
 

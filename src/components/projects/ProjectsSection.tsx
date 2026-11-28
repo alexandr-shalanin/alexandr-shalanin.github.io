@@ -20,6 +20,23 @@ gsap.registerPlugin(ScrollTrigger)
 const LIFT_DURATION = 0.18
 const SETTLE_DURATION = 0.36
 
+const Z_ACTIVE = 30
+const Z_REAR_TOP = 20
+const Z_REAR_BOTTOM = 10
+
+/** Active folder sits on top; the two rear folders keep a stable order. */
+function getFolderZIndex(projectId: string, frontId: string): number {
+  if (projectId === frontId) {
+    return Z_ACTIVE
+  }
+
+  const rearIds = PROJECTS.filter((project) => project.id !== frontId).map(
+    (project) => project.id,
+  )
+
+  return rearIds[0] === projectId ? Z_REAR_TOP : Z_REAR_BOTTOM
+}
+
 interface ProjectsSectionProps {
   isIntroDone?: boolean
 }
@@ -48,7 +65,7 @@ export function ProjectsSection({
     [],
   )
 
-  const applyRestingPositions = useCallback((frontId: string) => {
+  const applyLayerOrder = useCallback((frontId: string) => {
     PROJECTS.forEach((project) => {
       const node = folderRefs.current.get(project.id)
 
@@ -56,15 +73,28 @@ export function ProjectsSection({
         return
       }
 
-      const isFront = project.id === frontId
-
-      gsap.set(node, {
-        y: 0,
-        scale: 1,
-        zIndex: isFront ? 20 : 10,
-      })
+      gsap.set(node, { zIndex: getFolderZIndex(project.id, frontId) })
     })
   }, [])
+
+  const applyRestingPositions = useCallback(
+    (frontId: string) => {
+      PROJECTS.forEach((project) => {
+        const node = folderRefs.current.get(project.id)
+
+        if (!node) {
+          return
+        }
+
+        gsap.set(node, {
+          y: 0,
+          scale: 1,
+          zIndex: getFolderZIndex(project.id, frontId),
+        })
+      })
+    },
+    [],
+  )
 
   // Place the stack before the first paint once the shell is interactive.
   useLayoutEffect(() => {
@@ -226,8 +256,8 @@ export function ProjectsSection({
 
       const timeline = gsap.timeline({
         onComplete: () => {
-          gsap.set(nextNode, { y: 0, scale: 1, zIndex: 20 })
-          gsap.set(previousNode, { y: 0, scale: 1, zIndex: 10 })
+          gsap.set(nextNode, { y: 0, scale: 1 })
+          gsap.set(previousNode, { y: 0, scale: 1 })
 
           isAnimatingRef.current = false
           shuffleRef.current = null
@@ -249,11 +279,11 @@ export function ProjectsSection({
         0,
       )
 
-      // Phase switch — layers swap at the apex of the lift.
+      // Phase switch — layers swap at the apex of the lift. Only the z-index
+      // changes for the third folder; its transform is left untouched.
       timeline.call(
         () => {
-          gsap.set(nextNode, { zIndex: 20 })
-          gsap.set(previousNode, { zIndex: 10 })
+          applyLayerOrder(id)
           setActiveId(id)
         },
         undefined,
@@ -272,7 +302,7 @@ export function ProjectsSection({
         LIFT_DURATION,
       )
     },
-    [applyRestingPositions, reducedMotion],
+    [applyLayerOrder, applyRestingPositions, reducedMotion],
   )
 
   return (

@@ -19,6 +19,7 @@ export interface ProjectHeading {
   letterSpacing: string
   fontSize?: string
   lineHeight?: string
+  textTransform?: 'none' | 'uppercase' | 'lowercase' | 'capitalize'
 }
 
 export interface Project {
@@ -36,7 +37,7 @@ export interface Project {
   theme: ProjectTheme
   /** Desktop tab offset from the folder's left edge. */
   tabOffsetDesktop: string
-  /** Mobile tab offset; both tabs must stay visible inside ~350px. */
+  /** Mobile tab offset; all tabs must stay visible inside ~350px. */
   tabOffsetMobile: string
 }
 
@@ -46,31 +47,34 @@ export interface Project {
  */
 export const PROJECTS: Project[] = [
   {
-    id: 'scribe',
-    tabLabel: '+ PROJECT 01 · SCRIBE',
-    tabLabelCompact: '01 · SCRIBE',
-    status: 'LIVE · WEB APP',
-    statusColor: '#26B877',
-    title: 'Scribe',
+    id: 'werk',
+    tabLabel: '+ PROJECT 01 · WERK',
+    tabLabelCompact: '01 · WERK',
+    status: 'CONCEPT · E-COMMERCE',
+    statusColor: '#161619',
+    title: 'WERK',
     heading: {
-      fontFamily: '"Golos Text", Arial, sans-serif',
-      fontWeight: 700,
-      letterSpacing: '-0.03em',
+      fontFamily: '"Michroma", sans-serif',
+      fontWeight: 400,
+      letterSpacing: '0.04em',
+      fontSize: 'clamp(1.85rem, 3.3vw, 2.7rem)',
+      lineHeight: '1.08',
+      textTransform: 'uppercase',
     },
     description:
-      'From lab assignments to formatted Word documents — builder, code runner, and plugins in one workspace.',
-    url: 'https://scribe-website-kappa.vercel.app',
-    previewSrc: '/projects/scribe.png',
+      'Concept storefront for a premium mechanical keyboard brand — precision industrial aesthetics, tactile product showcase, and clean UX.',
+    url: 'https://werk-concept.vercel.app/',
+    previewSrc: '/projects/werk.png',
     theme: {
-      bg: '#161619',
-      text: '#FAF9F6',
-      textMuted: 'rgba(250, 249, 246, 0.72)',
-      tabBg: '#161619',
-      tabText: '#FAF9F6',
-      previewBorder: 'rgba(255, 255, 255, 0.14)',
+      bg: '#FF6A2B',
+      text: '#161619',
+      textMuted: 'rgba(22, 22, 25, 0.78)',
+      tabBg: '#FF6A2B',
+      tabText: '#161619',
+      previewBorder: 'rgba(22, 22, 25, 0.16)',
     },
     tabOffsetDesktop: '0px',
-    tabOffsetMobile: '0px',
+    tabOffsetMobile: '0%',
   },
   {
     id: 'lunne',
@@ -98,8 +102,35 @@ export const PROJECTS: Project[] = [
       tabText: '#161619',
       previewBorder: 'rgba(22, 22, 25, 0.14)',
     },
-    tabOffsetDesktop: '218px',
-    tabOffsetMobile: 'calc(100% - 154px)',
+    tabOffsetDesktop: '210px',
+    tabOffsetMobile: '33%',
+  },
+  {
+    id: 'scribe',
+    tabLabel: '+ PROJECT 03 · SCRIBE',
+    tabLabelCompact: '03 · SCRIBE',
+    status: 'LIVE · WEB APP',
+    statusColor: '#26B877',
+    title: 'Scribe',
+    heading: {
+      fontFamily: '"Golos Text", Arial, sans-serif',
+      fontWeight: 700,
+      letterSpacing: '-0.03em',
+    },
+    description:
+      'From lab assignments to formatted Word documents — builder, code runner, and plugins in one workspace.',
+    url: 'https://scribe-website-kappa.vercel.app',
+    previewSrc: '/projects/scribe.png',
+    theme: {
+      bg: '#161619',
+      text: '#FAF9F6',
+      textMuted: 'rgba(250, 249, 246, 0.72)',
+      tabBg: '#161619',
+      tabText: '#FAF9F6',
+      previewBorder: 'rgba(255, 255, 255, 0.14)',
+    },
+    tabOffsetDesktop: '420px',
+    tabOffsetMobile: '66%',
   },
 ]
 
