@@ -24,7 +24,8 @@ export interface ProjectHeading {
 
 export interface Project {
   id: string
-  tabLabel: string
+  /** Full tab label used from 640px up. */
+  tabLabelDesktop: string
   /** Short label used on narrow screens. */
   tabLabelCompact: string
   status: string
@@ -35,21 +36,44 @@ export interface Project {
   url: string
   previewSrc: string
   theme: ProjectTheme
-  /** Desktop tab offset from the folder's left edge. */
-  tabOffsetDesktop: string
-  /** Mobile tab offset; all tabs must stay visible inside ~350px. */
-  tabOffsetMobile: string
 }
 
 /**
- * Add a project by appending another object: the stack, shuffle animation and
- * responsive tab offsets are all driven from this array.
+ * Add a project anywhere in this array: the stack, row packing and shuffle
+ * animation are all driven from it. The first project is active by default.
  */
 export const PROJECTS: Project[] = [
   {
+    id: 'solene',
+    tabLabelDesktop: '+ 01 · SOLENE',
+    tabLabelCompact: '01 · SOLENE',
+    status: 'CONCEPT · BRAND SITE',
+    statusColor: '#161619',
+    title: 'Solene',
+    heading: {
+      fontFamily: '"Huninn", sans-serif',
+      fontWeight: 400,
+      letterSpacing: '-0.02em',
+      fontSize: 'clamp(2.1rem, 4vw, 3.25rem)',
+      lineHeight: '1.05',
+    },
+    description:
+      'Calm, airy brand concept built around refined typography, soft motion, and clean product storytelling.',
+    url: 'https://solene-concept.vercel.app',
+    previewSrc: '/projects/solene.png',
+    theme: {
+      bg: 'linear-gradient(#c9f23db3, #c9f23db3), #FAF9F6',
+      text: '#161619',
+      textMuted: 'rgba(22, 22, 25, 0.78)',
+      tabBg: 'linear-gradient(#c9f23db3, #c9f23db3), #FAF9F6',
+      tabText: '#161619',
+      previewBorder: 'rgba(22, 22, 25, 0.16)',
+    },
+  },
+  {
     id: 'werk',
-    tabLabel: '+ PROJECT 01 · WERK',
-    tabLabelCompact: '01 · WERK',
+    tabLabelDesktop: '+ 02 · WERK',
+    tabLabelCompact: '02 · WERK',
     status: 'CONCEPT · E-COMMERCE',
     statusColor: '#161619',
     title: 'WERK',
@@ -73,13 +97,11 @@ export const PROJECTS: Project[] = [
       tabText: '#161619',
       previewBorder: 'rgba(22, 22, 25, 0.16)',
     },
-    tabOffsetDesktop: '0px',
-    tabOffsetMobile: '0%',
   },
   {
     id: 'lunne',
-    tabLabel: '+ PROJECT 02 · LUNNE',
-    tabLabelCompact: '02 · LUNNE',
+    tabLabelDesktop: '+ 03 · LUNNE',
+    tabLabelCompact: '03 · LUNNE',
     status: 'BETA · AI AGENTS',
     statusColor: '#7C5CFF',
     title: 'Lunne',
@@ -102,13 +124,11 @@ export const PROJECTS: Project[] = [
       tabText: '#161619',
       previewBorder: 'rgba(22, 22, 25, 0.14)',
     },
-    tabOffsetDesktop: '210px',
-    tabOffsetMobile: '33%',
   },
   {
     id: 'scribe',
-    tabLabel: '+ PROJECT 03 · SCRIBE',
-    tabLabelCompact: '03 · SCRIBE',
+    tabLabelDesktop: '+ 04 · SCRIBE',
+    tabLabelCompact: '04 · SCRIBE',
     status: 'LIVE · WEB APP',
     statusColor: '#26B877',
     title: 'Scribe',
@@ -129,8 +149,6 @@ export const PROJECTS: Project[] = [
       tabText: '#FAF9F6',
       previewBorder: 'rgba(255, 255, 255, 0.14)',
     },
-    tabOffsetDesktop: '420px',
-    tabOffsetMobile: '66%',
   },
 ]
 

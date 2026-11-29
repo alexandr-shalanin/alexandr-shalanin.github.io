@@ -1,10 +1,12 @@
 import { forwardRef, useState } from 'react'
 import type { CSSProperties, MouseEvent } from 'react'
+import type { FolderLayout } from './folderLayout'
 import type { Project } from './projectsConfig'
 
 interface ProjectFolderProps {
   project: Project
   isActive: boolean
+  layout: FolderLayout
   onSelect: (id: string) => void
 }
 
@@ -14,10 +16,6 @@ function getProjectDomain(url: string): string {
   } catch {
     return url.replace(/^https?:\/\//, '').replace(/\/.*$/, '')
   }
-}
-
-function isZeroOffset(offset: string): boolean {
-  return /^0(?:[a-z%]+)?$/i.test(offset.trim())
 }
 
 function PreviewFallback({ project }: { project: Project }) {
@@ -44,7 +42,7 @@ function PreviewFallback({ project }: { project: Project }) {
 }
 
 export const ProjectFolder = forwardRef<HTMLElement, ProjectFolderProps>(
-  function ProjectFolder({ project, isActive, onSelect }, ref) {
+  function ProjectFolder({ project, isActive, layout, onSelect }, ref) {
     const [previewFailed, setPreviewFailed] = useState(false)
     const [previewLoaded, setPreviewLoaded] = useState(false)
 
@@ -64,21 +62,29 @@ export const ProjectFolder = forwardRef<HTMLElement, ProjectFolderProps>(
         : {}),
     }
 
-    // A tab sitting at the very left edge leaves the body's top-left corner
-    // square; every inset tab needs that corner rounded instead.
-    const hasTabOffset =
-      !isZeroOffset(project.tabOffsetDesktop) ||
-      !isZeroOffset(project.tabOffsetMobile)
+    const { col, cols, rowDepth, rowItemCount, totalRows } = layout
 
-    const themeStyle = {
+    // A tab flush with the left edge squares off the body's top-left corner.
+    // In a multi-row grid, the final tab of a row reaches the body's right
+    // edge, so that corner squares off too.
+    const bodyRadiusTopLeft = col === 0 ? '0px' : '12px'
+    const bodyRadiusTopRight =
+      totalRows > 1 && col === rowItemCount - 1 ? '0px' : '12px'
+
+    const folderStyle = {
       '--folder-bg': project.theme.bg,
       '--folder-text': project.theme.text,
       '--folder-muted': project.theme.textMuted,
       '--folder-tab-bg': project.theme.tabBg,
       '--folder-tab-text': project.theme.tabText,
       '--folder-preview-border': project.theme.previewBorder,
-      '--tab-offset': project.tabOffsetDesktop,
-      '--tab-offset-mobile': project.tabOffsetMobile,
+      '--cols': cols,
+      '--col': col,
+      '--row-item-count': rowItemCount,
+      '--row-depth': rowDepth,
+      '--total-rows': totalRows,
+      '--body-radius-tl': bodyRadiusTopLeft,
+      '--body-radius-tr': bodyRadiusTopRight,
     } as CSSProperties
 
     const handleFolderClick = () => {
@@ -100,10 +106,11 @@ export const ProjectFolder = forwardRef<HTMLElement, ProjectFolderProps>(
       <article
         className={`project-folder${isActive ? ' is-active' : ''}`}
         ref={ref}
-        style={themeStyle}
+        style={folderStyle}
         data-project-id={project.id}
         data-active={isActive ? 'true' : 'false'}
-        data-offset-tab={hasTabOffset ? 'true' : 'false'}
+        data-row-depth={rowDepth}
+        data-total-rows={totalRows}
         onClick={handleFolderClick}
       >
         <div className="project-folder__inner">
@@ -119,7 +126,7 @@ export const ProjectFolder = forwardRef<HTMLElement, ProjectFolderProps>(
             }
           >
             <span className="folder-tab__label folder-tab__label--full">
-              {project.tabLabel}
+              {project.tabLabelDesktop}
             </span>
             <span className="folder-tab__label folder-tab__label--compact">
               {project.tabLabelCompact}

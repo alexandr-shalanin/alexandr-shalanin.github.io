@@ -63,9 +63,22 @@
    -------------------------------------------------------------------------- */
 
 .folders-stack {
+  --tab-h: 38px;
+  --row-step: 30px;
+  --bevel: 18px;
+  --body-corner: 12px;
+
   position: relative;
   display: grid;
   isolation: isolate;
+}
+
+/* In a multi-row stack the rear rows sit above the front one; the active
+   row is moved down by one step per row behind it. */
+.folders-stack.is-multrow .project-folder {
+  margin-top: calc(
+    (var(--total-rows) - 1 - var(--row-depth)) * var(--row-step)
+  );
 }
 
 .project-folder {
@@ -123,10 +136,15 @@
   align-items: center;
   align-self: flex-start;
   justify-content: flex-start;
+  width: min(198px, calc(100% / var(--cols, 4)));
   max-width: 100%;
-  min-width: 205px;
-  height: 38px;
-  margin: 0 0 -1px var(--tab-offset, 0px);
+  min-width: 0;
+  height: var(--tab-h);
+  margin: 0 0 -1px
+    min(
+      calc(var(--col, 0) * 202px),
+      calc(var(--col, 0) * 100% / var(--cols, 4))
+    );
   padding: 0 34px 0 18px;
   overflow: hidden;
   border: 0;
@@ -143,8 +161,47 @@
   white-space: nowrap;
   cursor: pointer;
   pointer-events: auto;
-  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 100%, 0 100%);
-  transition: background-color 220ms ease;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--bevel)) 0,
+    100% var(--tab-h),
+    100% 100%,
+    0 100%
+  );
+  transition:
+    background-color 220ms ease,
+    filter 220ms ease;
+}
+
+/* Multi-row mode: tabs tile their row exactly, edge to edge. */
+.folders-stack.is-multrow .folder-tab {
+  width: calc(100% / var(--row-item-count));
+  margin-left: calc(var(--col) * (100% / var(--row-item-count)));
+}
+
+.folders-stack.is-multrow
+  .project-folder[data-row-depth='0']
+  .folder-tab {
+  height: var(--tab-h);
+  align-items: center;
+  padding-top: 0;
+}
+
+/* A rear tab keeps the same bevel angle but grows downward into its own
+   body, so it reads as one piece and cannot show a seam when lifted. */
+.folders-stack.is-multrow
+  .project-folder:not([data-row-depth='0'])
+  .folder-tab {
+  height: calc(var(--tab-h) + var(--row-depth) * var(--row-step) + 12px);
+  align-items: flex-start;
+  padding-top: 9px;
+}
+
+/* Rear rows read as one step further back. */
+.folders-stack.is-multrow
+  .project-folder:not([data-row-depth='0']):not(.is-active)
+  .folder-tab {
+  filter: brightness(0.95);
 }
 
 .project-folder.is-active .folder-tab {
@@ -181,16 +238,12 @@
   min-width: 0;
   padding: clamp(26px, 3.8vw, 46px);
   overflow: hidden;
-  border-radius: 0 12px 12px 12px;
+  border-radius: var(--body-radius-tl, 0px)
+    var(--body-radius-tr, var(--body-corner, 12px))
+    var(--body-corner, 12px) var(--body-corner, 12px);
   background: var(--folder-bg);
   color: var(--folder-text);
   pointer-events: auto;
-}
-
-/* A folder whose tab starts inset needs a fully rounded body, otherwise the
-   exposed top edge would look like a broken square. */
-.project-folder[data-offset-tab='true'] .folder-body {
-  border-radius: 12px;
 }
 
 /* During the shuffle the rear folder briefly rises above the front one.
@@ -472,24 +525,11 @@
   }
 
   .folder-tab {
-    width: 33%;
-    min-width: 0;
-    height: 32px;
-    margin-left: var(--tab-offset-mobile, 0px);
-    padding: 0 18px 0 10px;
+    padding: 0 26px 0 14px;
     border-top-left-radius: 4px;
-    font-size: 9.5px;
-    letter-spacing: 0.06em;
+    font-size: 10px;
+    letter-spacing: 0.07em;
     white-space: nowrap;
-    clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 100%, 0 100%);
-  }
-
-  .folder-tab__label--full {
-    display: none;
-  }
-
-  .folder-tab__label--compact {
-    display: block;
   }
 
   .folder-body {
@@ -497,11 +537,6 @@
     align-items: start;
     gap: 20px;
     padding: 22px 20px 20px;
-    border-radius: 0 10px 10px 10px;
-  }
-
-  .project-folder[data-offset-tab='true'] .folder-body {
-    border-radius: 10px;
   }
 
   .folder-title {
@@ -546,8 +581,31 @@
   }
 }
 
-/* Very narrow phones: trim the label padding a touch so all three tabs
-   still fit on one line inside a 320px viewport. */
+/* Phones: compact labels and a shorter tab so a 2×2 grid breathes. */
+@media (max-width: 639px) {
+  .folders-stack {
+    --tab-h: 34px;
+    --row-step: 26px;
+    --bevel: 14px;
+  }
+
+  .folder-tab {
+    padding: 0 18px 0 10px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  .folder-tab__label--full {
+    display: none;
+  }
+
+  .folder-tab__label--compact {
+    display: block;
+  }
+}
+
+/* Very narrow phones: trim the label padding a touch so a 2×2 grid still
+   fits inside a 320px viewport. */
 @media (max-width: 359px) {
   .folder-tab {
     padding-right: 14px;

@@ -2,6 +2,7 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
 } from 'react'
@@ -9,6 +10,11 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { ProjectFolder } from './ProjectFolder'
+import {
+  getFolderZIndex,
+  getStackLayout,
+  type StackLayout,
+} from './folderLayout'
 import {
   DEFAULT_PROJECT_ID,
   PROJECTS,
@@ -19,23 +25,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const LIFT_DURATION = 0.18
 const SETTLE_DURATION = 0.36
-
-const Z_ACTIVE = 30
-const Z_REAR_TOP = 20
-const Z_REAR_BOTTOM = 10
-
-/** Active folder sits on top; the two rear folders keep a stable order. */
-function getFolderZIndex(projectId: string, frontId: string): number {
-  if (projectId === frontId) {
-    return Z_ACTIVE
-  }
-
-  const rearIds = PROJECTS.filter((project) => project.id !== frontId).map(
-    (project) => project.id,
-  )
-
-  return rearIds[0] === projectId ? Z_REAR_TOP : Z_REAR_BOTTOM
-}
+const REAR_SETTLE_DURATION = 0.38
 
 interface ProjectsSectionProps {
   isIntroDone?: boolean
@@ -52,7 +42,15 @@ export function ProjectsSection({
   const shuffleRef = useRef<gsap.core.Timeline | null>(null)
 
   const [activeId, setActiveId] = useState(DEFAULT_PROJECT_ID)
+  const [containerWidth, setContainerWidth] = useState(() =>
+    typeof window === 'undefined' ? 0 : window.innerWidth,
+  )
   const reducedMotion = useReducedMotion()
+
+  const layout = useMemo(
+    () => getStackLayout(containerWidth, activeId),
+    [containerWidth, activeId],
+  )
 
   const registerFolder = useCallback(
     (id: string, node: HTMLElement | null) => {
@@ -65,20 +63,35 @@ export function ProjectsSection({
     [],
   )
 
-  const applyLayerOrder = useCallback((frontId: string) => {
-    PROJECTS.forEach((project) => {
-      const node = folderRefs.current.get(project.id)
+  const resolveLayout = useCallback(
+    (frontId: string): StackLayout =>
+      getStackLayout(containerWidth, frontId),
+    [containerWidth],
+  )
 
-      if (!node) {
-        return
-      }
+  const applyLayerOrder = useCallback(
+    (frontId: string) => {
+      const frontLayout = resolveLayout(frontId)
 
-      gsap.set(node, { zIndex: getFolderZIndex(project.id, frontId) })
-    })
-  }, [])
+      PROJECTS.forEach((project) => {
+        const node = folderRefs.current.get(project.id)
+
+        if (!node) {
+          return
+        }
+
+        gsap.set(node, {
+          zIndex: getFolderZIndex(project.id, frontId, frontLayout),
+        })
+      })
+    },
+    [resolveLayout],
+  )
 
   const applyRestingPositions = useCallback(
     (frontId: string) => {
+      const frontLayout = resolveLayout(frontId)
+
       PROJECTS.forEach((project) => {
         const node = folderRefs.current.get(project.id)
 
@@ -89,12 +102,41 @@ export function ProjectsSection({
         gsap.set(node, {
           y: 0,
           scale: 1,
-          zIndex: getFolderZIndex(project.id, frontId),
+          zIndex: getFolderZIndex(project.id, frontId, frontLayout),
         })
       })
     },
-    [],
+    [resolveLayout],
   )
+
+  // Measure the real stack width; the grid recomputes from it on every resize.
+  useLayoutEffect(() => {
+    const stack = stackRef.current
+
+    if (!stack) {
+      return
+    }
+
+    const applyWidth = (width: number) => {
+      setContainerWidth((previous) =>
+        Math.abs(previous - width) < 0.5 ? previous : width,
+      )
+    }
+
+    applyWidth(stack.clientWidth)
+
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0]
+
+      if (entry) {
+        applyWidth(entry.contentRect.width)
+      }
+    })
+
+    observer.observe(stack)
+
+    return () => observer.disconnect()
+  }, [])
 
   // Place the stack before the first paint once the shell is interactive.
   useLayoutEffect(() => {
@@ -103,7 +145,13 @@ export function ProjectsSection({
     }
 
     applyRestingPositions(activeId)
-  }, [activeId, isIntroDone, reducedMotion, applyRestingPositions])
+  }, [
+    activeId,
+    containerWidth,
+    isIntroDone,
+    reducedMotion,
+    applyRestingPositions,
+  ])
 
   // The intro scales [data-portfolio-shell-content]; re-measure once it closes.
   useEffect(() => {
@@ -251,6 +299,19 @@ export function ProjectsSection({
         return
       }
 
+      const currentLayout = resolveLayout(previousId)
+      const comesFromRearRow =
+        (currentLayout.folders[id]?.rowDepth ?? 0) > 0
+
+      // A folder from the rear row travels further so the row swap reads
+      // clearly; a folder already in the front row gets the lighter shuffle.
+      const liftY = comesFromRearRow ? -22 : -18
+      const dipY = comesFromRearRow ? 10 : 8
+      const dipScale = comesFromRearRow ? 0.985 : 0.99
+      const settleDuration = comesFromRearRow
+        ? REAR_SETTLE_DURATION
+        : SETTLE_DURATION
+
       isAnimatingRef.current = true
       stackRef.current?.classList.add('is-shuffling')
 
@@ -267,20 +328,24 @@ export function ProjectsSection({
 
       shuffleRef.current = timeline
 
-      // Phase 1 — the rear folder is pulled up, the front one dips.
+      // Phase 1 — the incoming folder is pulled up, the front one dips.
       timeline.to(
         nextNode,
-        { y: -18, duration: LIFT_DURATION, ease: 'power2.out' },
+        { y: liftY, duration: LIFT_DURATION, ease: 'power2.out' },
         0,
       )
       timeline.to(
         previousNode,
-        { y: 8, scale: 0.99, duration: LIFT_DURATION, ease: 'power2.out' },
+        {
+          y: dipY,
+          scale: dipScale,
+          duration: LIFT_DURATION,
+          ease: 'power2.out',
+        },
         0,
       )
 
-      // Phase switch — layers swap at the apex of the lift. Only the z-index
-      // changes for the third folder; its transform is left untouched.
+      // Phase switch — rows swap depth and layers at the apex of the lift.
       timeline.call(
         () => {
           applyLayerOrder(id)
@@ -290,20 +355,34 @@ export function ProjectsSection({
         LIFT_DURATION,
       )
 
-      // Phase 2 — both folders settle back into the exact same stack slot.
+      // Phase 2 — every folder settles back onto its new resting row.
       timeline.to(
         nextNode,
-        { y: 0, scale: 1, duration: SETTLE_DURATION, ease: 'power3.out' },
+        {
+          y: 0,
+          scale: 1,
+          duration: settleDuration,
+          ease: 'power3.out',
+        },
         LIFT_DURATION,
       )
       timeline.to(
         previousNode,
-        { y: 0, scale: 1, duration: SETTLE_DURATION, ease: 'power3.out' },
+        {
+          y: 0,
+          scale: 1,
+          duration: settleDuration,
+          ease: 'power3.out',
+        },
         LIFT_DURATION,
       )
     },
-    [applyLayerOrder, applyRestingPositions, reducedMotion],
+    [applyLayerOrder, applyRestingPositions, reducedMotion, resolveLayout],
   )
+
+  const stackClassName = `folders-stack${
+    layout.totalRows > 1 ? ' is-multrow' : ''
+  }`
 
   return (
     <section
@@ -343,14 +422,17 @@ export function ProjectsSection({
       </div>
 
       <div
-        className="folders-stack"
+        className={stackClassName}
         ref={stackRef}
+        data-total-rows={layout.totalRows}
+        data-cols={layout.cols}
       >
         {PROJECTS.map((project) => (
           <ProjectFolder
             key={project.id}
             ref={(node) => registerFolder(project.id, node)}
             project={project}
+            layout={layout.folders[project.id]}
             isActive={project.id === activeId}
             onSelect={handleSelect}
           />
